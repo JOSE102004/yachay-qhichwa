@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #2D5A27;
+  --color-primary-light: #4A8C41;
+  --color-secondary: #C1440E;
+  --color-accent: #E8B923;
+  --color-background: #FFFFFF;
+  --color-foreground: #1A1A1A;
+  --color-card: #F9F7F2;
+  --color-border: #E5E7EB;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --primary: #2D5A27;
+  --secondary: #C1440E;
+  --accent: #E8B923;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Duolingo-style bouncy buttons */
+.btn-primary {
+  @apply bg-primary text-white font-bold py-3 px-6 rounded-xl border-b-4 border-primary-light active:border-b-0 active:translate-y-1 transition-all;
+}
+
+.card-premium {
+  @apply bg-white border-2 border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
